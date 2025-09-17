@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glass Calculator</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(145deg, #0f0f0f, #1c1c1c);
+      font-family: Arial, sans-serif;
+    }
+
+    .calculator {
+      width: 320px;
+      background: rgba(20, 20, 20, 0.8);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
+    }
+
+    .display {
+      background: transparent;
+      color: #fff;
+      font-size: 2.2rem;
+      text-align: right;
+      padding: 20px 10px;
+      margin-bottom: 15px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    button {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+      background: #1a1a1a;
+      color: #fff;
+      box-shadow: inset 4px 4px 8px #0a0a0a,
+                  inset -4px -4px 8px #2a2a2a;
+    }
+
+    button:active {
+      transform: scale(0.9);
+    }
+
+    .number {
+      color: #fff;
+    }
+    .number:hover {
+      box-shadow: 0 0 15px #ffffff88, 0 0 25px #ffffff44;
+    }
+
+    .operator {
+      color: #00ff66;
+      font-weight: bold;
+    }
+
+    .op-main {
+      background: #ff9800;
+      color: #fff;
+      font-weight: bold;
+      box-shadow: none;
+    }
+    .op-main:hover {
+      background: #e68900;
+    }
+
+    .function {
+      background: #555;
+      color: #000;
+      font-weight: bold;
+      box-shadow: none;
+    }
+    .function:hover {
+      background: #666;
+    }
+
+    .operator.percent {
+      background: #555;
+      color: #000;
+      font-weight: bold;
+      box-shadow: none;
+    }
+    .operator.percent:hover {
+      background: #666;
+    }
+
+    .equal {
+      background: #ff9800;
+      color: #fff;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(255, 152, 0, 0.6);
+    }
+    .equal:hover {
+      box-shadow: 0 0 20px #ff9800aa, 0 0 30px #ff980066;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button class="function">AC</button>
+      <button class="function">DEL</button>
+      <button class="operator percent">%</button>
+      <button class="operator op-main">/</button>
+
+      <button class="number">7</button>
+      <button class="number">8</button>
+      <button class="number">9</button>
+      <button class="operator op-main">*</button>
+
+      <button class="number">4</button>
+      <button class="number">5</button>
+      <button class="number">6</button>
+      <button class="operator op-main">-</button>
+
+      <button class="number">1</button>
+      <button class="number">2</button>
+      <button class="number">3</button>
+      <button class="operator op-main">+</button>
+
+      <button class="number">00</button>
+      <button class="number">0</button>
+      <button class="number">.</button>
+      <button class="equal">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+    const buttons = document.querySelectorAll("button");
+
+    let currentInput = "";
+
+    function updateDisplay() {
+      display.textContent = currentInput || "0";
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        const value = button.textContent;
+
+        if (value === "AC") {
+          currentInput = "";
+        } else if (value === "DEL") {
+          currentInput = currentInput.slice(0, -1);
+        } else if (value === "=") {
+          try {
+            currentInput = eval(currentInput).toString();
+          } catch {
+            currentInput = "Error";
+          }
+        } else {
+          currentInput += value;
+        }
+        updateDisplay();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (/[0-9+\-*/.%]/.test(e.key)) {
+        currentInput += e.key;
+      } else if (e.key === "Enter") {
+        try {
+          currentInput = eval(currentInput).toString();
+        } catch {
+          currentInput = "Error";
+        }
+      } else if (e.key === "Backspace") {
+        currentInput = currentInput.slice(0, -1);
+      } else if (e.key.toLowerCase() === "c") {
+        currentInput = "";
+      }
+      updateDisplay();
+    });
+
+    updateDisplay();
+  </script>
+</body>
+</html>
